@@ -1,0 +1,25 @@
+/* Added access aids reuse the existing Nóstos palette and imagery. */
+.context-help {border-color:var(--line);background:var(--panel);font-size:.9rem}
+.context-help summary {min-height:48px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.context-help>div {padding:4px 20px 20px}
+.context-help ol {padding-left:25px}.context-help li {padding-left:4px;margin:10px 0;line-height:1.6}
+.context-help .notice {margin:16px 0}
+.calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekday {text-align:center;color:var(--muted);font-size:.8rem;padding:8px 0}
+.calendar-day {min-height:76px;display:flex;flex-direction:column;gap:3px;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:9px 3px;border-radius:11px}
+.calendar-day.outside {color:var(--muted);background:var(--panel)}
+.calendar-day.selected {background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.calendar-day.is-today {outline:2px solid var(--gold);outline-offset:-4px}
+.day-count {min-height:16px;font-size:.68rem;font-weight:500;white-space:nowrap}
+.calendar-month {text-transform:capitalize;margin:0}
+.lesson-video {display:block;width:100%;max-height:65dvh;border-radius:14px;background:#0e1d20;margin:12px 0 16px}
+#lessonDialog {max-width:800px;width:calc(100% - 26px)}
+.athena-toggle {touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.athena-toggle.dragging {cursor:grabbing}
+.athena-toggle.dragging img {animation:none!important;transition:none!important;transform:none!important}
+.athena-panel.floating-panel {position:fixed;bottom:auto;right:auto;max-height:calc(100dvh - 30px);overflow:auto}
+.athena-panel.floating-panel::after {display:none}
+.sidebar {overflow-y:auto}.brand-sub {margin-bottom:26px}
+@media(max-width:680px){.calendar-grid{gap:4px}.calendar-day{min-height:59px;border-radius:8px}.calendar-day strong{font-size:.9rem}.day-count{font-size:.58rem}.context-help summary{font-size:.85rem}.context-help>div{padding:2px 14px 16px}.calendar-month{font-size:1rem}}
+
+.association-logo{display:block;background:#fff;border-radius:14px;padding:18px;box-sizing:content-box;max-width:calc(100% - 36px);height:auto;margin-top:22px}

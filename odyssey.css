@@ -1,0 +1,55 @@
+/* Odyssey illustrations and canary companion. Presentation only. */
+.hero .odyssey-art {inset:0;width:100%;height:100%;opacity:1;object-fit:cover;object-position:80% 60%}
+.hero::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#102d2fed 0%,#102d2fa6 44%,#102d2f12 82%)}
+.hero-content {z-index:2}
+.hero .hero-content p,.hero .hero-content .tiny {color:#e4e9dd;opacity:1}
+.hero h2 {text-shadow:0 2px 16px #08212360}
+svg.icon.greek-icon {stroke-width:1.4;fill:#d9ba8012}
+.shortcut svg.greek-icon {width:27px;height:27px}
+.nav-link.active svg.greek-icon {color:var(--gold)}
+.owl-portrait {object-fit:contain;vertical-align:middle;width:28px;height:28px;filter:drop-shadow(0 2px 3px #0003)}
+.nav-link .owl-portrait {margin:-4px;flex-shrink:0}
+.empty .owl-portrait {width:87px;height:81px;margin-bottom:10px}
+#boot::before {content:"";position:absolute;inset:0;background:linear-gradient(#10272be8,#10272bc4),url('./odyssey-ithaca.webp') center 60%/cover;pointer-events:none}
+#boot>* {position:relative;z-index:1}
+#boot .boot-emblem {border:none;border-radius:0;background:none;width:112px;height:106px;margin-bottom:18px}
+#boot .boot-emblem img {object-fit:contain;filter:drop-shadow(0 8px 20px #0005)}
+.athena-companion {position:fixed;right:22px;bottom:24px;z-index:44}
+.has-mini-timer .athena-companion {bottom:86px}
+.athena-toggle {position:relative;width:88px;height:98px;display:grid;place-items:center;gap:0;background:transparent;border:0;box-shadow:none;padding:0;overflow:visible;isolation:isolate}
+.athena-toggle:hover {background:transparent;transform:none}
+.athena-toggle:active {transform:none}
+.athena-toggle img {position:relative;z-index:1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 7px #071c2880);transition:transform .2s ease}
+.athena-toggle:hover img,.athena-toggle[aria-expanded=true] img {transform:translateY(-3px)}
+.athena-halo {position:absolute;width:67px;height:67px;top:16px;left:11px;border:1px solid #d9ba8055;background:radial-gradient(circle,#bca77228,#1c3830aa 70%);border-radius:50%;box-shadow:0 6px 20px #0002;z-index:0}
+.athena-label {display:block;position:absolute;bottom:0;z-index:2;padding:4px 10px;border-radius:14px;background:#163237;color:#ead4aa;border:1px solid #d9ba8055;font-size:.62rem;font-weight:600;letter-spacing:.7px}
+.athena-panel {position:absolute;bottom:110px;right:3px;width:300px;max-width:calc(100vw - 40px);padding:22px;border:1px solid #a78d5b80;border-radius:22px;background:var(--panel);color:var(--text);box-shadow:0 16px 50px #0004}
+.athena-panel::after {content:"";position:absolute;bottom:-7px;right:28px;width:12px;height:12px;transform:rotate(45deg);background:var(--panel);border-right:1px solid #a78d5b80;border-bottom:1px solid #a78d5b80}
+.athena-panel-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.athena-panel h2 {font:1.65rem var(--serif);margin:5px 0 0}
+.athena-panel p {font-size:.85rem;color:var(--muted);line-height:1.6;margin:14px 0 18px}
+.athena-panel .athena-choice {display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:46px;padding:12px 14px;margin:8px 0;font-size:.8rem;font-weight:500;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.athena-panel .athena-choice:hover {border-color:var(--gold);background:var(--panel2)}
+.athena-choice>svg {color:var(--gold);width:17px;height:17px}
+.athena-footnote {font-size:.65rem;color:var(--muted);text-align:center;margin-top:17px;line-height:1.4}
+.motion .athena-toggle img {animation:athena-float 7s ease-in-out infinite}
+@keyframes athena-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body[data-view=calm] .athena-companion,body[data-view=focus] .athena-companion {display:none}
+.calm-mode .hero::after,.calm-mode #boot::before {display:none}
+.calm-mode .hero .hero-content p,.calm-mode .hero .hero-content .tiny {color:var(--muted)}
+[data-theme=light] .athena-panel {box-shadow:0 12px 45px #344c3928}
+[data-theme=light] .nav-link.active svg.greek-icon {color:#6e5627}
+@media(max-width:680px){
+  .hero .odyssey-art {object-position:72% 60%;opacity:.92}
+  .hero::after {background:linear-gradient(90deg,#102d2fe8 0%,#102d2f9e 48%,#102d2f26 100%)}
+  .athena-companion {right:10px;bottom:calc(82px + env(safe-area-inset-bottom))}
+  .has-mini-timer .athena-companion {bottom:calc(139px + env(safe-area-inset-bottom))}
+  .athena-toggle {width:78px;height:89px}
+  .athena-toggle img {width:80px;height:75px}
+  .athena-halo {width:60px;height:60px;left:9px}
+  .athena-panel {bottom:102px;right:5px;max-height:calc(100dvh - 280px);overflow:auto}
+  .athena-panel::after {display:none}
+  .mobile-nav svg.greek-icon {width:23px;height:23px}
+}
+@media(prefers-reduced-motion:reduce){.athena-toggle img{animation:none!important;transition:none!important}}
+@media print {.athena-companion,.odyssey-art,.hero::after{display:none!important}}

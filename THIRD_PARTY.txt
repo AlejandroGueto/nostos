@@ -1,0 +1,27 @@
+Nóstos 3.4.0 · recursos incorporados
+
+Transformers.js 2.17.2 · Xenova / Hugging Face · Apache-2.0.
+https://github.com/huggingface/transformers.js/tree/2.17.2
+Licencia completa: speech/TRANSFORMERS-LICENSE.txt
+
+ONNX Runtime Web 1.14 (dependencia incluida en Transformers.js 2.17.2) · Microsoft · MIT.
+https://github.com/microsoft/onnxruntime
+Licencia completa: speech/ONNX-LICENSE.txt
+
+Whisper Tiny ONNX cuantizado · Xenova/whisper-tiny · Apache-2.0 (repositorio del modelo).
+Revisión: 5332fcc35e32a33b86612b9a57a89be7906102b1.
+https://huggingface.co/Xenova/whisper-tiny
+Base Whisper · OpenAI · MIT. https://github.com/openai/whisper
+Licencias: speech/WHISPER-LICENSE.txt y speech/TRANSFORMERS-LICENSE.txt (Apache-2.0).
+El modelo se ejecuta localmente; no se utiliza la API de OpenAI.
+
+Narraciones de las guías con Piper y voz es_ES-davefx-medium. Las frases del canario se han actualizado con voz sintética en español.
+https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium
+Ficha del modelo: conjunto de voz CC0. No se distribuye el modelo de voz; solo las narraciones generadas.
+Ilustración de Ítaca conservada de la edición previa de Nóstos.
+Cortometraje Guárdame el sitio, montaje Mirada, fotogramas y subtítulos de Alejandro Güeto. Ilustraciones de portada y del canario adaptadas a partir de sus imágenes.
+
+Autor de Nóstos: Alejandro Güeto.
+En colaboración con la asociación Asperger-TEA Sevilla.
+Logo oficial: https://aspergersevilla.org/wp-content/uploads/2021/07/Logo_Asperger_Sevilla_Web-e1680249295979.png
+Fuente: https://aspergersevilla.org/ — incorporado por indicación del autor. La titularidad del logo corresponde a la asociación; no está incluido en las licencias de software de terceros.
