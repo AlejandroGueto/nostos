@@ -11,6 +11,14 @@
   const menu = byId('scene'), subs = byId('subs'), scrubber = byId('scrubFilm');
   const next = byId('nextFilm'), status = byId('filmStatus');
   const key = 'nostos_mirada_1';
+  const anterior = byId('prevScene'), siguiente = byId('nextScene');
+  const indiceEscena = () => Math.max(0, chapters.filter(c=>c.start<=position+.02).length-1);
+  function cambiarEscena(paso) {
+    const destino=chapters[indiceEscena()+paso];
+    if(destino) {scrubbing=false;playAt(destino.start);}
+  }
+  anterior.onclick=()=>cambiarEscena(-1);
+  siguiente.onclick=()=>cambiarEscena(1);
   const clock = n => [Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':');
   let index = -1, position = 0, generation = 0, scrubbing = false, savedAt = -1;
   try {
@@ -34,7 +42,9 @@
     byId('elapsed').textContent = clock(position);
     scrubber.value = Math.floor(position);
     scrubber.setAttribute('aria-valuetext',clock(position)+' de 13:29');
-    const chapter = chapters.filter(c=>c.start <= position + 0.02).at(-1);
+    const escena=indiceEscena(), chapter=chapters[escena];
+    anterior.disabled=escena===0;
+    siguiente.disabled=escena===chapters.length-1;
     if(document.activeElement !== menu) menu.value = String(chapter.start);
   }
   function retry(message) {
@@ -153,7 +163,7 @@
     if(box.open) retry('No se pudo cargar esta parte. Comprueba la conexión o lee el texto del corto.');
   });
   movie.addEventListener('volumechange',updateVolume);
-  box.addEventListener('close',()=>{generation++;movie.pause();save();});
+  box.addEventListener('close',()=>{generation++;scrubbing=false;movie.pause();save();});
   guideBox.addEventListener('close',()=>byId('welcomeVideo').pause());
   window.addEventListener('pagehide',()=>{if(box.open)save();});
   byId('fromStart').onclick = () => playAt(0);
@@ -161,6 +171,7 @@
   byId('muteFilm').onclick = () => {movie.muted = !movie.muted;save();};
   scrubber.oninput = () => {scrubbing=true;byId('elapsed').textContent=clock(+scrubber.value);};
   scrubber.onchange = () => {scrubbing=false;playAt(+scrubber.value);};
+  scrubber.addEventListener('pointercancel',()=>{scrubbing=false;refresh();});
   menu.onchange = () => playAt(+menu.value);
   subs.onchange = () => {applySubs();save();};
   const cues = parts.flatMap(p=>p.text.map(([t,s])=>[p.start+t,s]));
@@ -180,5 +191,6 @@
   document.querySelector('[data-film]').onclick=()=>show();
   byId('openGuide').onclick=guide;
   window.Sitio={show,guide};
+  refresh();
   save();
 })();

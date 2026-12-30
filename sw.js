@@ -1,6 +1,6 @@
 /* Cache only app assets. No audio, notes or external responses enter this cache. */
 'use strict';
-const CACHE='nostos-shell-v3.4.0-gh1';
+const CACHE='nostos-shell-v3.4.0-gh2';
 const SHELL=[
   "./tour-content.js?v=3.4.0",
   "./lesson-social.mp4?v=3.4.0",
@@ -109,7 +109,7 @@ const SHELL=[
   "./recordings.js?v=3.4.0",
   "./styles.css?v=3.4.0",
   "./welcome-player.js?v=3.4.0",
-  "./sitio.js?v=3.4.0-gh1",
+  "./sitio.js?v=3.4.0-gh2",
   "./sitio.css?v=3.4.0",
   "./cine/datos.js?v=3.4.0",
   "./cine/alejandro.webp",
@@ -134,7 +134,23 @@ self.addEventListener('fetch',event=>{
  const u=new URL(event.request.url),scope=new URL(self.registration.scope);
  if(event.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
  const local=u.pathname.slice(scope.pathname.length),isModel=local.startsWith('models/')||local.startsWith('speech/');
- if(event.request.mode==='navigate'){event.respondWith(fetch(event.request).catch(()=>caches.match(new URL('./index.html',scope).href)));return;}
+ if(event.request.mode==='navigate'){
+   event.respondWith((async()=>{
+     const cache=await caches.open(CACHE);
+     const page=new URL(local==='privacy.html'?'./privacy.html':'./index.html',scope).href;
+     try {
+       const response=await fetch(event.request);
+       if(response.ok && !response.redirected && ['', 'index.html', 'privacy.html'].includes(local)) {
+         try {await cache.put(page,response.clone());} catch { /* La vista en línea sigue disponible. */ }
+       }
+       return response;
+     } catch (error) {
+       const offline=await cache.match(page);
+       if(offline)return offline;
+       throw error;
+     }
+   })());return;
+ }
  if(!isModel&&!SHELL.some(p=>new URL(p,scope).pathname===u.pathname))return;
  event.respondWith((async()=>{
    const cache=await caches.open(CACHE),saved=await cache.match(event.request.url);
